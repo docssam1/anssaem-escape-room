@@ -1,0 +1,50 @@
+/* 미션 1-1, 1-3, 1-10. 이름은 모두 .a- 로 시작한다 */
+.a-pc{left:0;top:0;width:0;height:0;transition:transform .45s var(--ease);filter:drop-shadow(2px 3px 2px rgb(40 25 10/.42));pointer-events:none}
+.stg .a-pc>.a-in{position:absolute;transform-origin:50% 50%;transition:transform .45s var(--ease)}
+.a-in>i{position:absolute;inset:0;background:center/100% 100% no-repeat}
+.a-in>button{position:absolute;inset:0;border:0;padding:0;background:transparent;clip-path:var(--clip);pointer-events:auto;cursor:grab;touch-action:none}
+.a-pc.rest.one .a-in>button{clip-path:none;inset:-14px -4px}
+.a-pc.sel{z-index:4;filter:drop-shadow(0 0 2px var(--white)) drop-shadow(0 0 3px var(--deep)) drop-shadow(0 4px 3px rgb(40 25 10/.4))}
+.a-pc.bad{opacity:.72;z-index:3}
+.a-pc.drag{z-index:8;transition:none;filter:drop-shadow(0 9px 7px rgb(40 25 10/.4))}.a-pc.drag>.a-in,.a-pc.fast,.a-pc.fast>.a-in{transition:none!important}
+.a-st.up{z-index:3;scale:1;filter:drop-shadow(0 0 3px var(--white)) drop-shadow(0 8px 6px rgb(40 25 10/.5));translate:0 -6px}
+.a-st{transition:transform .7s var(--ease),translate .2s}
+/* 그림자 모양은 두꺼운 종이를 오려 놓은 것: 아래에 옆면, 위에 종이 결. 모양은 꼭짓점 그대로 */
+.stg .a-sh{left:0;top:0;width:400px;height:300px;pointer-events:none;overflow:visible;filter:drop-shadow(2px 3px 2px rgb(40 25 10/.42))}.a-sh .o{fill:#a9814f;stroke:#a9814f;stroke-width:2.6;stroke-linejoin:round}.a-sh .i{stroke:url(#a-pp);stroke-width:.7}
+.stg .a-mk{translate:-50% -50%;font:800 17px/1 var(--body);z-index:2;pointer-events:none}
+.stg .a-lab{width:60px;text-align:center;font:800 18px/1 var(--body);z-index:2;pointer-events:none}
+.stg .a-btns{display:flex;gap:6px;z-index:5}.stg .a-btns.v{flex-direction:column}.a-btns .n-b{white-space:nowrap}
+.stg .a-tray{box-sizing:border-box;border:11px solid transparent;border-image:url(board/a-tray.webp) 56 fill/15px/4px stretch;filter:drop-shadow(3px 4px 4px rgb(40 25 10/.4))}
+.stg .a-cell{border:0;padding:0;background:center/100% 100% no-repeat;cursor:pointer;touch-action:none;display:grid;place-items:center}.a-cell b{font:400 24px/1 var(--display);color:var(--white)}
+.stg .a-slot{background:center/100% 100% no-repeat}
+.stg .a-cap{text-align:center;font:700 14px/1.2 var(--body)}
+.stg .a-found{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
+.a-found li{display:grid;place-items:center;width:56px;height:58px;background:url(board/card-white.webp) center/100% 100% no-repeat;filter:drop-shadow(2px 3px 2px rgb(40 25 10/.38))}
+.a-found.few li{width:62px;height:62px}.a-found.col li{width:84px;height:80px}
+.a-found li.hi{filter:drop-shadow(0 0 2px var(--deep)) drop-shadow(0 0 3px var(--deep));animation:a-in .3s var(--ease)}@keyframes a-in{from{scale:.6}}
+.a-mini{position:relative;display:block}.a-mini>i:not(.a-cube){position:absolute;background:center/100% 100% no-repeat}
+.stg .a-cube,.a-mini .a-cube{position:absolute;background:url(board/a-cube.webp) center/100% 100% no-repeat}
+.stg .a-pent{left:0;top:0;transform-origin:50% 50%;transition:transform .45s var(--ease);filter:drop-shadow(2px 3px 2px rgb(40 25 10/.42));pointer-events:none}
+.a-pent>i{position:absolute;background:center/100% 100% no-repeat}.a-pent>button{position:absolute;border:0;padding:0;background:transparent;pointer-events:auto;cursor:grab;touch-action:none}
+.a-pent.sel{z-index:4;filter:drop-shadow(0 0 2px var(--white)) drop-shadow(0 0 3px var(--deep))}.a-pent.drag{z-index:8;transition:none}.a-pent.fast{transition:none}
+.stg .a-m{left:0;top:0;display:block;background:url(board/a-match.webp) center/100% 100% no-repeat;transition:transform .55s var(--ease);filter:drop-shadow(2px 3px 2px rgb(40 25 10/.42))}
+.a-m>button{position:absolute;left:8%;width:84%;border:0;padding:0;background:transparent;cursor:grab;touch-action:none}
+.stg .a-m.sel{z-index:4;filter:drop-shadow(0 0 2px var(--white)) drop-shadow(0 0 4px var(--deep))}
+.stg .a-m.drag{z-index:8;transition:none}.stg .a-m.fast{transition:none}
+.stg .a-gh{opacity:.22;filter:none;pointer-events:none}.stg .a-gh[hidden],.stg .a-ghost[hidden]{display:none}
+.stg .a-ghost{opacity:.4;transition:none;pointer-events:none;z-index:7}
+.stg .a-bin{display:grid;place-items:start center;box-sizing:border-box;padding-top:9px;background:url(board/a-tin.webp) center/100% 100% no-repeat;filter:drop-shadow(3px 4px 4px rgb(40 25 10/.4));font:800 13px/1 var(--body)}
+.a-bin>span{padding:3px 6px;border-radius:5px;background:var(--white)}
+@media(prefers-reduced-motion:reduce){.a-pc,.stg .a-pc>.a-in,.a-st,.stg .a-m,.stg .a-pent{transition:none}.a-found li.hi{animation:none}}
+/* 새 문제의 정육각형, 정삼각형, 성냥개비 판 */
+.stg .a-lat{border:0;padding:0;background:transparent;cursor:pointer;touch-action:none}
+.stg .a-latp{position:absolute;background:center/100% 100% no-repeat;pointer-events:none}.stg .a-latp.on{filter:drop-shadow(2px 3px 2px rgb(40 25 10/.5));z-index:1}.stg .a-lat{z-index:2}
+.stg .a-latp.new .a-st3{filter:drop-shadow(0 0 2px var(--orange)) drop-shadow(0 0 3px var(--orange))}
+.a-st3{position:absolute;display:block;background:url(board/a-match.webp) center/100% 100% no-repeat;filter:drop-shadow(2px 3px 2px rgb(40 25 10/.42))}
+.a-st3.off{opacity:.26;filter:none}
+.stg .a-dot{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--white),#d9b77a 55%,#8a5a22);box-shadow:1px 2px 2px rgb(40 25 10/.45);pointer-events:none}
+.a-found.a-lf li{width:56px;height:52px}.a-found.a-lf.many li{width:41px;height:44px}
+.a-lf .a-mini>i:not(.a-lm){position:absolute;background:center/100% 100% no-repeat}.a-lf .a-mini>.a-lm{background:none}.a-lm .a-st3{filter:drop-shadow(1px 1px 1px rgb(40 25 10/.42))}
+
+/* 숫자 판의 적힌 칸(.n-x.gd): tale.css 의 .gd 단추 모양(높이 60 이상, 여백, 둥근 모서리, 굵은 글꼴)이 섞이지 않게 해 빈칸과 같은 크기로 둔다 */
+.stg .n-x.gd{min-height:0;padding:0;border-radius:0;box-shadow:none;font-family:var(--display);font-weight:400;line-height:1}

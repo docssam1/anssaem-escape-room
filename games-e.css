@@ -1,0 +1,64 @@
+/* 미션 3-2, 3-3, 3-5. 이름은 모두 .e- 로 시작한다 */
+.e-l{position:absolute;left:0;top:0;width:400px;height:300px;overflow:visible;pointer-events:none}
+.e-l path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.e-l path.road{stroke:#9fd6e6;stroke-width:11}
+.e-l path.line{stroke:#0b84d8;stroke-width:5}
+.e-l path.drv{stroke:#f0651f;stroke-width:8}
+.e-chip{padding:3px 0 2px;border-radius:10px;background:var(--white);box-shadow:var(--lift);text-align:center;font:700 14px/1.3 var(--body);white-space:nowrap}
+.e-chip b{font:400 18px/1 var(--display);color:var(--rust)}
+.e-btn{border:0;border-radius:11px;padding:0;background:var(--white);box-shadow:0 3px 0 var(--press);font:700 14px/1 var(--body);color:var(--ink);cursor:pointer}
+.e-btn.go{background:var(--yellow)}.e-btn:active{translate:0 1.5px}
+.e-horse{border:0;padding:0;background:none;cursor:pointer;touch-action:manipulation}
+.e-horse .e-hi{position:absolute;left:0;top:0;width:62px;height:55px;background:center/100% 100% no-repeat}
+.e-horse .e-hi.flip{transform:scaleX(-1)}
+.e-horse b{position:absolute;left:50%;bottom:-5px;translate:-50% 0;padding:1px 5px;border-radius:7px;background:var(--white);box-shadow:var(--lift);font:700 11px/1.3 var(--body);white-space:nowrap;color:var(--ink)}
+.e-horse.sel::before{content:"";position:absolute;inset:-1px -1px -7px;border:3px solid var(--deep);border-radius:14px;background:#fff9}
+.e-horse.run{z-index:3}
+.e-rider{background:center/100% 100% no-repeat;z-index:4;pointer-events:none}
+.e-clock{visibility:hidden;border-radius:10px;background:var(--white);box-shadow:var(--lift);text-align:center;font:400 19px/30px var(--display);color:var(--rust);white-space:nowrap}
+.e-clock.on{visibility:visible}
+.e-seg{display:grid;place-items:center;border-radius:6px;background:#0b84d8;box-shadow:0 2px 0 var(--press);font-style:normal}
+.e-seg.back{background:#f0651f}
+.e-seg b{color:#fff;font:400 15px/1 var(--display)}
+.e-sum{text-align:center;font:700 14px/22px var(--body)}
+.e-sum b{font:400 20px/1 var(--display);color:var(--rust)}
+.e-pawn{display:grid;place-items:end center;border:0;padding:0;background:center/100% 100% no-repeat;cursor:pointer;touch-action:manipulation;font-style:normal}
+i.e-pawn{cursor:default;pointer-events:none}
+i.e-pawn[data-c]{pointer-events:auto;cursor:pointer}
+.e-pawn b{margin-bottom:-2px;padding:0 4px;border-radius:6px;background:var(--white);box-shadow:var(--lift);font-family:var(--display);font-weight:400;line-height:1.2;color:var(--ink)}
+.e-pawn.sel::after{content:"";position:absolute;inset:-4px;border:3px solid var(--yellow);border-radius:50%;box-shadow:0 0 0 2px var(--ink)}
+.e-pawn.out{opacity:.62}
+.e-pawn.thru{z-index:2}
+.e-hole{border:3px dashed #8aa0b0;border-radius:50%;background:var(--white);box-sizing:border-box}
+.e-box{border:2px solid #9fb8c8;border-radius:12px;padding:0;background:#fff8;cursor:pointer}
+.e-box b{position:absolute;left:6px;top:4px;font:700 11px/1 var(--body);color:var(--ink)}
+.e-l.top{z-index:1}
+.e-node{border:0;padding:0;border-radius:50%;background:center/100% 100% no-repeat;cursor:pointer;touch-action:none;z-index:2}
+.e-node::before{content:"";position:absolute;inset:-5px;border-radius:50%}
+.e-node.last::after{content:"";position:absolute;inset:-3px;border:3px solid var(--deep);border-radius:50%}
+.e-name{text-align:center;font:700 17px/22px var(--body);color:var(--ink);z-index:2;text-shadow:0 0 3px #fff,0 0 3px #fff}
+.e-min{width:46px;border-radius:8px;background:var(--white);box-shadow:var(--lift);text-align:center;font:700 14px/22px var(--body);z-index:1}
+.e-min.on{background:var(--yellow)}
+.e-truck{background:center/100% 100% no-repeat;z-index:3;pointer-events:none}
+.e-truck.flip{transform:scaleX(-1)}
+.e-tab{border:0;border-radius:11px;padding:0;background:var(--white);box-shadow:0 3px 0 var(--press);font:400 20px/1 var(--display);color:var(--ink);cursor:pointer}
+.e-tab.sel{background:var(--yellow)}
+.e-tab.ok::after{content:"✓";position:absolute;right:4px;top:2px;font:700 13px/1 var(--body);color:var(--good)}
+.e-slot{border-radius:9px;background:var(--white);box-shadow:var(--lift)}
+.e-slot svg{position:absolute;left:2px;top:3px;width:56px;height:40px}
+.e-slot path{fill:none;stroke:#b9d6e8;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.e-slot path.on{stroke:#f0651f;stroke-width:3}
+/* 휴대폰 가로: 책의 긴 물음이 판 안에 들어가게 */
+@media(max-height:480px) and (orientation:landscape){.game:has(.e-l,.e-horse,.e-pawn) .q{font-size:14.5px;line-height:1.28}.game:has(.e-l,.e-horse,.e-pawn) .q small{font-size:11.5px;line-height:1.28}.game:has(.e-l,.e-horse,.e-pawn) .num button{min-height:34px}.game:has(.e-l,.e-horse,.e-pawn) .num output{min-height:36px}.game:has(.e-l,.e-horse,.e-pawn) .guide p{font-size:13px;line-height:1.3}.game:has(.e-l,.e-horse,.e-pawn) .panel{padding-bottom:2px}.game:has(.e-l,.e-horse,.e-pawn) #step{gap:4px}}
+.game:has(.wbar) .stg [data-u]{display:none}
+/* 질감: 손대는 조각은 구운 그림(나무, 플라스틱, 두꺼운 종이, 천, 금속). 빛은 왼쪽 위, 그림자는 오른쪽 아래 */
+.e-btn,.e-tab,.e-slot,.e-seg,.e-box{border:0;border-radius:0;box-shadow:none;background:url(board/e-k-card.webp) center/100% 100% no-repeat}
+.e-btn{background-image:url(board/e-k-wood.webp)}
+.e-btn.go{background:url(board/e-k-yellow.webp) center/100% 100% no-repeat}
+.e-tab.sel{background:url(board/e-k-yellow.webp) center/100% 100% no-repeat}
+.e-btn:active{translate:1px 1.5px}
+.e-seg{background-image:url(board/e-k-blue.webp)}.e-seg.back{background:url(board/e-k-orange.webp) center/100% 100% no-repeat}
+.e-box{background-image:url(board/e-k-felt.webp)}
+.e-hole{border:0;background:url(board/e-k-ring.webp) center/100% 100% no-repeat}
+.e-btn,.e-tab,.e-slot,.e-seg,.e-box,.e-hole,.e-horse,.e-rider,.e-truck,.e-pawn,.e-node,.e-l{filter:drop-shadow(2px 3px 1.5px rgba(40,30,10,.3))}
+.e-truck.flip{filter:drop-shadow(-2px 3px 1.5px rgba(40,30,10,.3))}

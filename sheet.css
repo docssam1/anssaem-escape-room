@@ -1,0 +1,64 @@
+/* 학습지 종이: 책의 안전띠, 열쇠고리, 고리 달린 문제판을 입체로 옮긴 틀. 치수는 모두 종이 너비의 백분율(cqw) */
+.paper{--navy:#17324a;--sky:#0a7fd0;--line:#cfd8df;-webkit-print-color-adjust:exact;print-color-adjust:exact;position:relative;box-shadow:0 10px 30px #1a2a3a33}
+.skd{position:absolute;width:0;height:0}
+.paper>div{padding:0;position:relative;font-size:2.05cqw}
+.paper header{display:block;position:relative;height:14.6cqw;border:0;padding:0;flex:none}
+.paper header .tp{position:absolute;left:0;top:10cqw;width:100%;height:2.7cqw}
+.paper header .pk{position:absolute;right:7cqw;top:2.05cqw;width:10.8cqw}
+.paper header .kt{position:absolute;left:2.6cqw;top:1.7cqw;width:18.5cqw;z-index:1}
+.paper header .kt img{width:100%;display:block;filter:drop-shadow(.25cqw .4cqw .35cqw #10203055)}
+.paper header .kt b{position:absolute;left:4.2%;top:16.5%;width:48%;text-align:center;font:700 2.9cqw/1 var(--print);letter-spacing:.12em;color:#fff;transform:rotate(-12deg)}
+.paper header h2,.paper.con header h2{position:absolute;left:23cqw;right:20cqw;bottom:5.6cqw;margin:0;font:700 3.5cqw/1.2 var(--print);color:#101820}
+.paper .who{margin:0 4.6cqw .9cqw;padding-left:18.4cqw;display:flex;justify-content:space-between;font-size:2.05cqw;color:#26323d;flex:none}
+.paper .who i{display:inline-block;width:15cqw;border-bottom:.2cqw solid #26323d}
+.paper footer{margin-top:auto;padding-top:1.1cqw;flex:none}.paper footer .tp{display:block;width:100%;height:1.35cqw}
+.paper footer p{margin:0;padding:.9cqw 5cqw 1.7cqw;display:flex;justify-content:space-between;font-size:2cqw;line-height:1.3}.paper footer em{font-style:normal;color:var(--sky);font-weight:700}
+.paper .no{color:var(--sky);font-size:2.5cqw;font-weight:700;line-height:1.35;white-space:nowrap}
+/* 고리 달린 회색 문제판 */
+.paper .pnl,.paper .try{position:relative;margin:1.7cqw 4cqw 0;background:linear-gradient(160deg,#e6eaed,#d5dbe0);border-radius:2.4cqw;box-shadow:inset 0 .28cqw 0 #ffffffcc,inset 0 -.35cqw 0 #b4bec6,0 .4cqw 1cqw #2030402b}
+.paper .pnl{flex:1;min-height:0;display:flex;flex-direction:column;padding:3.5cqw 1.9cqw 1.9cqw}
+.paper .rg{position:absolute;left:4cqw;right:22cqw;top:-1.9cqw;display:flex;justify-content:space-between}.paper .rg img{width:6.2cqw}
+.paper .hk{position:absolute;right:1.8cqw;top:-3.7cqw;width:9.4cqw;z-index:1;filter:drop-shadow(.2cqw .35cqw .3cqw #10203044)}.paper .hk img{width:100%;display:block}
+.paper .hk b{position:absolute;left:0;right:0;top:46%;text-align:center;font:700 1.72cqw/1.28 var(--print);color:#b03c05}
+.paper .qq{margin:0 9.6cqw 1.3cqw .4cqw;font-size:2.28cqw;font-weight:700;line-height:1.5;min-height:3.4cqw;display:flex;gap:1.1cqw;align-items:flex-start;word-break:keep-all;flex:none}.paper .ky{width:5.2cqw;flex:none;margin-top:.35cqw}
+.paper ol{gap:1.35cqw}.paper .pnl ol{align-content:stretch;grid-auto-rows:minmax(0,1fr);min-height:0}
+.paper li{position:relative;grid-template-columns:auto minmax(0,1fr);gap:0 .5cqw}
+.paper .pnl li{background:#fff;border-radius:1.6cqw;padding:1cqw 1.3cqw .8cqw;box-shadow:0 .28cqw .5cqw #2030401f;grid-template-rows:minmax(0,1fr) auto;min-width:0}
+.paper .pnl .fg{height:auto;min-height:0;position:relative;padding:.5cqw 0}
+.paper .fg .fx{overflow:visible}
+.paper .pnl .fg>svg{position:absolute;inset:.6cqw 0;width:100%;height:calc(100% - 1.2cqw);max-height:none}
+.paper .pnl .ans{grid-column:1/-1;padding-left:4.2cqw;font-size:2.1cqw;line-height:1.7}
+.paper .tq{font-size:2.18cqw;line-height:1.66;padding-top:.05em}
+.paper .pnl .fg>.cq,.paper .pnl .fg>.cz,.paper .pnl .fg>.cf,.paper .pnl .fg>.ip,.paper .pnl .fg>.three{align-self:stretch;height:100%;min-height:0}
+.paper .pnl .fg>.cq{display:flex;flex-direction:column}.paper .pnl .cq>.fx:not(.nc){flex:1;min-height:0;height:0;width:100%;margin:0 0 .8cqw}.paper .pnl .cq>.fx.wts{flex:none;height:7.4cqw}.paper .cq>.nc{height:6.6cqw;margin:0 0 .6cqw -.4cqw}
+.paper .pnl .cq>.wts:first-child{height:auto;flex:1}
+.paper .pnl .fg>.cz{display:flex;flex-direction:column}.cz .fx{width:100%}.paper .pnl .cz .fx{flex:1;min-height:0;height:0}.cz p{margin:.4cqw 0 0;text-align:center}.key .cz>p{display:none}
+.paper .cf{grid-template-columns:14.6cqw minmax(0,1fr);gap:1.4cqw;align-items:center}.paper .cf>.ph{height:21.5cqw;width:auto;justify-self:center}
+/* 글로 된 문제에 곁들인 그림은 답 자리 오른쪽에 둔다 */
+.paper .tl0{position:static!important}.paper .dc{position:absolute;right:0;bottom:-4cqw;height:var(--h);z-index:0;pointer-events:none}.paper .dc svg{height:100%;width:auto;display:block;max-width:21cqw}.key .dc{display:none}
+.fx text{fill:#101820}.fx .lt{fill:#fff;paint-order:stroke;stroke:#0b1b2a66;stroke-width:1.6}.fx .no,.fx .hal{paint-order:stroke;stroke:#fff;stroke-width:4.4;stroke-linejoin:round;font-size:19px}.fx .no{fill:#c8330a}.fx .dim{fill:#7b8794}.fx .hal.a{fill:#c8330a}.fx .a{fill:#c8330a}
+.dc0 text{font-family:var(--print);font-weight:700;fill:#101820}.dc0 .lt{fill:#fff;paint-order:stroke;stroke:#0b1b2a66;stroke-width:1.6}.dc0 .led{fill:#a8ff8f}.dc0 .red{fill:#d02a1c}.dc0 .sky{fill:#0a6fc0}
+/* 개념 쪽 */
+.paper.con .cbody{margin:.6cqw 5.6cqw 0;padding-bottom:2.2cqw;position:relative;display:flow-root}.paper .sht{float:right;position:relative;width:27cqw;height:19cqw;overflow:hidden;border-radius:2cqw;margin:.4cqw .5cqw 1.9cqw 2.4cqw;box-shadow:0 0 0 .5cqw #fff,0 0 0 .85cqw #0b84d8,0 .8cqw 1.4cqw #20304040}.paper .sht img{position:absolute;max-width:none;display:block}
+.paper.con>div{font-size:2.25cqw}.paper.con h2{margin:1.1cqw 0 .8cqw}.paper.con .cbody h2{color:var(--sky);font-size:3cqw}.paper.con .con0 ul{list-style:none;padding:0}.paper.con .con0 li{padding-left:3.4cqw;margin:.9cqw 0;position:relative;display:block;line-height:1.65;word-break:keep-all}.paper.con .con0 li::before{content:"";position:absolute;left:0;top:1cqw;width:2.3cqw;height:1.9cqw;background:url(board/s-key.webp) right center/auto 100% no-repeat}
+.paper.con .cg,.paper.con .ct{clear:both}.paper.con .cg figcaption{margin-top:.5cqw}.paper.con .ct p{border-bottom:.18cqw solid var(--line);padding:.7cqw 0;margin:0;align-items:center}.paper.con .ct p:first-child{border-top:.35cqw solid var(--sky)}.paper.con .ct p b{color:var(--sky)}
+.paper.con .try{margin-top:auto;border:0;padding:3.6cqw 2cqw 1.6cqw}.paper.con .try>h2{display:flex;gap:1cqw;align-items:center;margin:0 0 1cqw .4cqw;font-size:2.7cqw}.paper.con .try .rg{right:4cqw}.paper.con .try .ky{margin:0}
+.paper.con .try .cg{margin:0;align-items:stretch;gap:1.4cqw}.paper.con .try figure{background:#fff;border-radius:1.6cqw;padding:1.2cqw 1.4cqw;box-shadow:0 .28cqw .5cqw #2030401f;display:flex;flex-direction:column;justify-content:center;align-items:center}.paper.con .try figure figcaption{margin-top:auto;padding-top:1cqw;align-self:stretch;text-align:left}.paper.con .try .ct,.paper.con .try .ce{background:#fff;border-radius:1.6cqw;padding:1cqw 2cqw}.paper.con .try figure>.tq,.paper.con .try figure>.cq{min-height:0;align-self:stretch}.paper.con .try figure>.cf{align-self:stretch}
+.paper.con .try figure{position:relative}.paper.con .try .dc{right:1.2cqw;bottom:5cqw;height:10.5cqw}.paper.con .try .dc svg{max-height:none!important}
+.tip{display:grid;grid-template-columns:9.4cqw 1fr;gap:1.6cqw;align-items:end;margin:1cqw 1cqw -1.6cqw}.tip img{width:100%;height:10.4cqw;object-fit:cover;object-position:50% 0;display:block}.tip p{margin:0 0 2.2cqw;position:relative;border:.28cqw solid #35a4ec;border-radius:1.5cqw;background:#fff;padding:1.1cqw 1.8cqw;color:#075b96;font-weight:700;font-size:2.12cqw;line-height:1.5;justify-self:start}.tip p::before{content:"";position:absolute;left:-1.5cqw;bottom:1.3cqw;width:1.6cqw;height:1.4cqw;background:#fff;clip-path:polygon(100% 0,0 60%,100% 100%);box-shadow:none}.tip p::after{content:"";position:absolute;left:-1.62cqw;bottom:1.1cqw;width:1.6cqw;height:1.8cqw;background:#35a4ec;clip-path:polygon(100% 0,0 55%,100% 100%,100% 86%,22% 55%,100% 16%)}
+/* 해설 쪽 */
+.paper.key ol{margin:.8cqw 4.6cqw 0;gap:1.2cqw 1.6cqw;align-content:space-evenly}.paper.key li{border:.2cqw solid var(--line);border-radius:1.5cqw;padding:1cqw 1.3cqw .9cqw;background:#fff}.paper .key .no{color:#e2550e}.paper .ta{margin:1cqw 5cqw 0;border-top:.25cqw solid var(--sky)}
+.paper.key .ans>b:first-child{color:#c8330a;font-size:1.12em}
+@media print{.paper{box-shadow:none}}
+.paper .up .dc{bottom:0}
+/* 해설 쪽 그림 높이(--fk)와 개념 쪽 그림 크기(--cf)는 papers()가 한 쪽에 맞는 값으로 정한다 */
+.paper.key{--h:calc(29cqw*var(--fk,1))}.paper.k6.key{--h:calc(18cqw*var(--fk,1))}
+.paper.key .fg{height:var(--h);grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}.paper.key .fg>.fx{height:100%!important;width:auto;max-width:100%;max-height:none}
+.paper.key .fg:has(.tq){height:auto!important;grid-template-rows:auto}.paper.key .cq>.fx{height:calc(var(--h)*.62)}.paper.key .cq>.fx.nc{height:4.4cqw}.paper.key .cq>.fx.wts{height:6cqw}
+.paper.key .fg>.ip{height:100%;width:100%}.paper.key .ip svg{max-height:none;height:100%;min-height:0}.paper.key .ip{grid-template-rows:minmax(0,1fr)}
+.paper.key .fg>.cz{height:100%;width:100%}.paper.key .cz .fx{height:100%;width:100%}.paper.key .cf{grid-template-columns:auto minmax(0,1fr)}.paper.key .cf>svg{height:calc(var(--h)*.8);width:auto}
+.paper.key li{align-content:start}
+.paper.con svg{max-height:calc(17cqw*var(--cf,1))}.paper.con .try svg,.paper.con .try .cf>.ph{max-height:calc(19cqw*var(--cf,1))}.paper.con .s14 svg{max-height:calc(14cqw*var(--cf,1))}.paper.con .four.s14 svg{max-height:calc(12cqw*var(--cf,1))}.paper.con .try .nc{max-height:6cqw}
+.paper.con .try{flex:1 0 auto;display:flex;flex-direction:column}.paper.con .try .cg,.paper.con .try .ct{flex:1}.paper.con .try figure{align-self:stretch!important}.paper.con .try .ct{display:grid;align-content:space-evenly;max-height:40cqw}.paper.con footer{margin-top:0}
+.paper header h2.sm{font-size:2.95cqw}.paper .pnl .fg>.cz,.paper .pnl .fg>.ip,.paper .pnl .fg>.cf{width:100%}
+.vt text,.mg text,.nc text{font-family:var(--print);font-weight:700}

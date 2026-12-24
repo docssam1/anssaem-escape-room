@@ -1,0 +1,84 @@
+/* 도형과 측정 모둠 b의 놀이판 */
+.stg{--t-red:#ee4b33;--t-green:#2f9e3f;--t-orange:#f58a2c;--t-purple:#6b3fe0;--t-pink:#e0408c}
+.b-cell{border:0;padding:0;background:center/100% 100% no-repeat;display:grid;place-items:center;cursor:pointer;touch-action:none}
+.b-cell>span{color:var(--t-orange);line-height:1;pointer-events:none}
+.b-fr{box-sizing:border-box;border-style:solid;border-color:transparent;border-image-slice:40;border-image-repeat:stretch;opacity:.9;pointer-events:none;z-index:2;filter:drop-shadow(0 3px 3px rgb(0 0 0/.3))}
+.b-fr.pre{opacity:.55}
+.b-mk{border-radius:50%;background:var(--ink);opacity:.55;pointer-events:none;z-index:3}
+.b-tal{display:flex;flex-direction:column;justify-content:center;gap:3px}
+.stg .b-tal p{position:static;display:flex;align-items:center;gap:5px;margin:0;padding:3px 6px;border-radius:7px;background:var(--white);box-shadow:0 2px 0 var(--press);font:700 13px/1.15 var(--body);white-space:nowrap}
+.stg .b-tal p i{width:9px;height:9px;border-radius:2px;flex:none}
+.stg .b-tal p b{margin-left:auto;font:400 17px/1 var(--display)}
+.stg .b-tal p.hd{justify-content:center;background:var(--yellow)}
+.stg .b-tal.sh{justify-content:flex-start}
+.stg .b-tal.sh p{flex-direction:column;gap:1px;padding:5px 2px}
+.stg .b-tal.sh p b{margin:0}
+.b-stp{display:grid;grid-template-columns:1fr 1fr;gap:4px;text-align:center}
+.b-stp em{grid-column:1/-1;font:700 13px/1.2 var(--body);font-style:normal;background:var(--white);border-radius:7px}
+.b-stp .n-b{min-height:36px;font-size:18px;padding:0}
+.b-ct{border-radius:10px;background:var(--white);box-shadow:0 2px 0 var(--press);text-align:center;display:flex;flex-direction:column;justify-content:center;font:700 11.5px/1.2 var(--body)}
+.b-ct b{font:400 22px/1.1 var(--display)}
+.b-ct b small{font-size:14px;color:var(--grey)}
+.b-ct.wide{font-size:12.5px;padding:0 2px;word-break:keep-all}
+.b-shp{border:0;border-radius:14px;background:var(--white);box-shadow:0 4px 0 var(--press);cursor:pointer;padding:6px}
+.b-shp svg{width:100%;height:80px;display:block}
+.b-shp path{fill:#cfeafc;stroke:var(--deep);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.b-shp b{font:400 17px/1 var(--display);color:var(--ink)}
+.b-shp.sel{background:var(--yellow)}
+.b-l{left:0;top:0;width:400px;height:300px;pointer-events:none;overflow:visible}
+.b-l.top{z-index:4}
+.b-l .rl{fill:none;stroke-width:2.2}
+.b-l .tk{stroke-width:2.6}
+.b-l .lb rect{fill:var(--white)}
+.b-l .lb text{font:700 12.5px var(--body);text-anchor:middle}
+.b-l .ax{stroke:var(--ink);stroke-width:2;fill:none}
+.b-l .dp{fill:#2a9be8;stroke:#fff;stroke-width:1.2}
+.b-sp{border:0;padding:0;background:var(--clear) center/100% 100% no-repeat;z-index:3;pointer-events:none}
+.b-sp[data-s]:not([tabindex]){pointer-events:auto;cursor:grab;touch-action:none}
+.b-sp.sel{outline:3px solid var(--yellow);border-radius:50%}
+.b-no{font:700 12px/16px var(--body);font-style:normal;text-align:center;border-radius:50%;background:var(--white);z-index:4}
+.b-pt,.b-bk{background:center/100% 100% no-repeat;pointer-events:none}
+.b-bk{filter:drop-shadow(0 3px 2px rgb(0 0 0/.28))}
+.b-bk.ok{filter:drop-shadow(0 0 4px var(--white)) drop-shadow(0 0 5px #0d7a43)}
+.b-gg{border-radius:5px;background:var(--white);box-shadow:inset 0 0 0 1.5px var(--x8c969f);display:flex;align-items:flex-end;padding:2px;box-sizing:border-box;pointer-events:none}
+.b-gg b{display:block;width:100%;border-radius:3px;background:linear-gradient(90deg,#7cc8f7,#1787d6)}
+.b-nm{font:400 17px/18px var(--display);font-style:normal;text-align:center;border-radius:50%;background:var(--white);box-shadow:0 1px 0 var(--press);pointer-events:none}
+.b-v{border-radius:6px;background:var(--white);box-shadow:0 1px 0 var(--press);text-align:center;font:400 13.5px/17px var(--display);z-index:2;pointer-events:none}
+.b-v.bad{color:var(--rust);outline:2px dashed var(--bad)}
+.b-v.ok{color:var(--good)}
+.b-tap{border:0;padding:0;background:var(--clear);border-radius:12px;cursor:pointer;z-index:5}
+.b-tap.sel{outline:3px solid var(--yellow)}
+.b-hit{background:var(--clear);cursor:pointer}
+.b-slot{border:0;border-radius:9px;background:var(--white);box-shadow:inset 0 2px 4px rgb(0 0 0/.25);font:400 17px/1 var(--display);color:var(--ink);cursor:pointer;padding:0}
+.b-slot.sel{outline:3px solid var(--deep)}
+.b-slot.bad{outline:3px dashed var(--bad);color:var(--rust)}
+.b-d{text-align:center;font:700 12.5px/18px var(--body);border-radius:6px;background:var(--white);white-space:nowrap;pointer-events:none}
+.b-d.v{text-align:left;padding:0 6px;box-sizing:border-box;width:auto!important}
+.b-d.v.c{text-align:center;width:52px!important;padding:0}
+.b-d b{font:400 17px/1 var(--display)}
+.b-gl{background:center/100% 100% no-repeat}
+.b-wf{box-sizing:border-box;border:7px solid transparent;border-image-slice:38;border-image-repeat:stretch;pointer-events:none;filter:drop-shadow(0 4px 4px rgb(0 0 0/.3))}
+.b-sh{background:center/100% 100% no-repeat;pointer-events:none;display:grid;place-items:center;font-style:normal}
+.b-sh.fly{animation:bfly .28s var(--ease)}
+.b-sh.thin{box-shadow:inset 0 -1px 0 #0f8f7e}
+.b-sh.over{opacity:.55}
+.b-sh.soft{opacity:.88}
+.b-sh.big{filter:drop-shadow(0 4px 3px rgb(0 0 0/.3))}
+.b-sh.big span{font:700 13px/1 var(--body);background:var(--white);border-radius:6px;padding:2px 5px}
+@keyframes bfly{from{transform:translateY(46px) scale(1.15);opacity:.3}}
+.b-cl{border-top:2.5px dashed var(--bad);pointer-events:none}
+.b-sc{background:center/100% 100% no-repeat;pointer-events:none;z-index:4}
+.b-tray{display:flex;gap:4px;justify-content:flex-start;overflow:hidden}
+.b-tray button{border:0;border-radius:7px;min-width:36px;flex:none;height:34px;background:#bfeee6;font:700 12px/1 var(--body);color:var(--ink);box-shadow:0 2px 0 var(--press);cursor:pointer;padding:0 4px}
+.b-tray button.c{background:#ffe29a}
+.b-tray button.sel{outline:2.5px solid var(--deep);outline-offset:-2px}
+.b-eye{border-top:2.5px dashed var(--bad);pointer-events:none}
+.b-fd{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;align-content:start}
+.b-fd li{border-radius:7px;background:var(--white);box-shadow:0 2px 0 var(--press);text-align:center;font:400 14px/1.3 var(--display);padding:2px}
+.b-fd small{font:700 11px var(--body);color:var(--grey)}
+@media (prefers-reduced-motion:reduce){.b-sh.fly{animation:none}}
+@media(max-height:480px) and (orientation:landscape){.game:has(.b-fd) .q small{font-size:12px;line-height:1.28;letter-spacing:-.03em}.game:has(.b-fd) .q{line-height:1.25}.game:has(.b-fd) .q small{margin-top:0}.game:has(.b-fd) .picks{margin-top:4px}.game:has(.b-fd) .picks button{min-height:40px}}
+
+.b-d.b-on{z-index:9}
+/* 휴대폰 가로: 조건 글이 긴 1-6, 1-7의 문제판이 넘치지 않게 */
+@media(max-height:480px) and (orientation:landscape){.game:has(.b-wf,.b-sp) .panel{gap:4px;padding-bottom:4px}.game:has(.b-wf,.b-sp) #step{gap:4px}.game:has(.b-wf,.b-sp) .q{font-size:15px;line-height:1.28}.game:has(.b-wf,.b-sp) .q small{font-size:12px;line-height:1.25;margin-top:1px;letter-spacing:-.01em}}

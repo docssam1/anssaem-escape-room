@@ -1,0 +1,26 @@
+/* 첫 화면(hero.js): 문이 열리고 글자와 친구들이 튀어나와 논다 */
+.home.live{background:var(--h-wall);user-select:none;-webkit-user-select:none}
+.home.live .back{--w:max(100vw,calc((100dvh - var(--bar))*2));mask-image:none;top:82%;bottom:auto;translate:0 -82%}.home.live .back>.bg{width:100%;height:100%}
+.home.live .leaf{position:absolute;transform-origin:0 50%;transform-style:preserve-3d}.home.live .leaf img{width:100%;height:100%;display:block}
+.hero-cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.home.live>.words{z-index:3;pointer-events:none}.home.live>.acts{z-index:3}
+.home.live h1{font-size:clamp(44px,min(9.6vw,17vh),176px);line-height:1;margin-left:-.07em}.home.live p{font-size:clamp(17px,1.7vw,28px)}.home.live h1>span{display:inline-block;color:inherit}.hero-ln{display:flex;height:1em}.home.live h1 .hero-ln{color:inherit;display:flex}.hero-ln img{width:1em;max-width:none;height:1.16em;margin:-.06em -.075em 0;pointer-events:auto;filter:drop-shadow(0 .035em .03em var(--h-sh));will-change:transform}
+.home.live .words p span{display:inline-block}
+.home.live:not(.go) :is(.hero-ln img,.words p span,.acts .btn){opacity:0}
+.hero-who{position:absolute;inset:0;pointer-events:none;isolation:isolate}.hero-who button{position:absolute;left:0;top:0;border:0;padding:0;background:none;border-radius:40% 40% 18px 18px;pointer-events:auto;cursor:pointer;touch-action:none}.home.grab,.home.grab .hero-who button{cursor:grabbing}
+.hero-say{position:absolute;left:0;top:0;z-index:4;display:flex;align-items:center;gap:12px;max-width:min(clamp(430px,29vw,540px),calc(100% - 16px));width:max-content;padding:11px 14px 12px;border-radius:20px;background:var(--h-paper);color:var(--ink);box-shadow:inset 0 -4px 0 var(--h-lip),inset 0 2px 0 var(--white),0 9px 20px var(--h-sh)}
+.hero-say::after{content:"";position:absolute;width:20px;height:20px;background:inherit;left:var(--tx,50%);bottom:-8px;margin-left:-10px;rotate:45deg;border-radius:0 0 5px 0;box-shadow:inset -3px -3px 0 var(--h-lip)}
+.hero-say[data-s=l]::after{left:-8px;margin:0;bottom:auto;top:26px;border-radius:0 0 0 5px;box-shadow:none}.hero-say[data-s=r]::after{left:auto;right:-8px;margin:0;bottom:auto;top:26px;border-radius:0 5px 0 0;box-shadow:none}
+.hero-txt{min-width:0}.hero-txt b{font:400 17px/1.2 var(--display);color:var(--who)}.home.live .hero-txt p{margin:3px 0 0;font-size:clamp(17px,1.15vw,22px);line-height:1.42;font-weight:650;max-width:15.5em;text-wrap:pretty}
+.hero-pic{position:relative;flex:none;width:112px;border-radius:12px;overflow:hidden;display:block;box-shadow:0 0 0 3px var(--white),0 3px 7px var(--h-sh);text-decoration:none}.hero-pic img{width:100%;height:auto;display:block}.hero-pic>span{position:absolute;left:0;right:0;bottom:0;background:var(--ink);color:var(--white);font-weight:700;font-size:13px;line-height:24px;text-align:center}.hero-pic.st{width:78px;overflow:visible;box-shadow:none;rotate:-9deg}
+.hero-next{flex:none;align-self:flex-end;min-height:40px;padding:0 13px;border:0;border-radius:12px;background:var(--ink);color:var(--white);font-weight:700;font-size:15px;display:inline-flex;align-items:center;cursor:pointer;text-decoration:none;white-space:nowrap}.hero-next:hover{background:var(--navy)}
+.home.live .tourb{position:absolute;z-index:4;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom))}
+@media(max-height:480px) and (orientation:landscape){.hero-say{padding:8px 11px 9px;gap:9px;border-radius:16px;max-width:322px}.hero-txt b{font-size:14px}.home.live .hero-txt p{font-size:14.5px;line-height:1.36;margin-top:1px}.hero-pic{width:84px}.hero-pic.st{width:58px}.hero-next{min-height:36px;font-size:14px;padding:0 11px}.home.live .tourb{right:max(10px,env(safe-area-inset-right));bottom:10px}}
+@media(orientation:portrait) and (max-width:760px){.home.live h1{font-size:clamp(46px,15vw,70px)}.home.live .tourb{bottom:auto;top:14px;right:12px}.home.live .words{align-self:flex-start}.hero-say{max-width:calc(100% - 16px)}.home.live .hero-txt p{font-size:16px}.hero-pic{width:92px}
+.home.live .back{width:auto;height:78%;top:auto;bottom:0;left:70%;translate:-68.6% 0;mask-image:linear-gradient(transparent,var(--x000) 22%)}}
+/* 카메라 구멍이 글을 가리지 않게 */
+.home.live{padding-left:max(5vw,24px,calc(env(safe-area-inset-left) + 6px))}
+/* 가로로 든 휴대폰에서 주소창과 탭까지 보일 때처럼 아주 낮은 화면 */
+@media(max-height:345px) and (orientation:landscape){.home.live{min-height:0;height:max(228px,calc(100dvh - var(--bar)));gap:9px}.home.live h1{font-size:42px}.home.live h1>span{display:grid;grid-template-columns:max-content max-content;column-gap:.2em}.home.live h1 .out{grid-column:1/-1}.home.live .words p{font-size:15px;max-width:none;margin-top:7px}.home.live>.acts{gap:7px;max-width:330px}.home.live>.acts .btn{min-height:42px;padding-block:0;font-size:16px}}
+/* 아주 낮은 가로 화면: 방은 자물쇠가 모두 들어오는 높이로 두고 위아래로 밀어 본다 */
+@media(max-height:345px) and (orientation:landscape){.room:not(.town){height:41vw}}
