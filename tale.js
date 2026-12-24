@@ -61,7 +61,7 @@ m=A.match(/^([①-⑥])/);if(m){const t=fig.replace(/<[^>]+>/g,' '),o=[...CN].fi
 if(/^[가나다라]$/.test(A))return{id,l,q,fig,kind:'pick',o:[...'가나다라'],a:'가나다라'.indexOf(A),why};
 if(WEEK.includes(A))return{id,l,q,fig,kind:'pick',o:WEEK,a:WEEK.indexOf(A),why};return null}
 /* 미션 id의 문제 하나. 답을 확인할 수 있는 것이 나올 때까지 번호를 넘긴다 */
-const make=(id,l=0,s=1)=>{const L=LV[id]||[0,1],lv=L.includes(l)?l:L[L.length-1];for(let k=0;k<400;k++){const q=one(id,lv,s*41+k);if(q&&q.a>=0&&String(q.a).length<9&&!(id==='1-9'&&q.u==='°'&&(q.a<35||q.a>70)))return q}return null};
+const make=(id,l=0,s=1)=>{const L=LV[id]||[0,1],lv=L.includes(l)?l:L[L.length-1];for(let k=0;k<400;k++){const q=one(id,lv,s*41+k);if(q&&q.a>=0&&String(q.a).length<9&&!(id==='1-9'&&q.u==='°'&&(q.a<35||q.a>70)))return{...q,mk:[l,s]}}return null};
 /* 다음에 물을 미션: 아직 안 물은 것, 틀렸던 것, 적게 물은 것 차례. log[id]=[물은 횟수, 처음에 맞힌 횟수, 마지막에 맞혔는지] */
 const next=(ids,log,last,R=Math.random)=>{const sc=id=>{const g=log[id];return(g?g[0]*2-(g[2]?0:1.5):-1)+R()*.9+(id===last?5:0)};return ids.map(id=>[sc(id),id]).sort((a,b)=>a[0]-b[0])[0][1]};
 const ids=r=>Array.from({length:10},(_,i)=>r+'-'+(i+1)),ALL=[1,2,3].flatMap(ids);

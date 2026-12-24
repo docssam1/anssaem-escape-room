@@ -188,7 +188,7 @@ function notebook(h) {
 function advise(o) {
   const { box, B, s, how } = o, N = how.length, game = box.closest('.game');
   let nb = null; const jot = async (b, h, my) => { if (!nb || nb.h !== h) { if (nb) nb.off(); nb = notebook(h); nb.h = h } if (b.on) nb.clear(); else await nb.write(b, () => my === tok, b === how[N - 1]) };
-  let i = 0, tok = 0, play = true, done = false, tries = 0, tell = null; const asked = new Set;
+  let led = !o.lead, i = 0, tok = 0, play = true, done = false, tries = 0, tell = null; const asked = new Set;
   box.innerHTML = `<div class="wtop0"><p class="wq">${s.q}${s.sub ? `<small>${s.sub}</small>` : ''}${s.big ? `<b>${s.big}</b>` : ''}</p></div><div id="wask"></div><div class="guide">${pic('an', 'hi')}<p id="wn" aria-live="polite"></p></div><div class="end acts wbar">${o.solved ? '' : '<button type="button" class="btn line sm" id="wx">문제로</button>'}<button type="button" class="btn line sm" id="wp">이전</button><button type="button" class="btn line sm" id="ws">멈춤</button><button type="button" class="btn line sm" id="wf">넘기기</button>${o.next ? `<button type="button" class="btn sm" id="wd">${o.next.label}</button>` : '<button type="button" class="btn sm" id="wd" hidden>직접 풀기</button>'}</div>`;
   const A = $('#wask'), bub = t => { $('#wn').innerHTML = t };
   const btn = () => { const p = $('#ws'); if (!p) return; p.textContent = done ? '다시 보기' : play ? '멈춤' : '이어 보기'; $('#wp').disabled = i === 0; $('#wf').disabled = done; $('#wf').textContent = tell ? '알려 주세요' : '넘기기'; if (!o.next) $('#wd').hidden = !done };
@@ -219,16 +219,18 @@ function advise(o) {
     })
   });
   const run = async (k, one) => {
-    const my = ++tok; hush(); i = k; done = false; play = !one; btn();
+    const my = ++tok; if (o.hold) o.hold(); hush(); i = k; done = false; play = !one; btn();
     const h = await base(k, my); if (my !== tok) return;
+    /* 개념 영상은 물음부터 읽어 준다 */
+    if (!led && !k) { led = true; bub('무엇을 알아볼까요?'); await o.voice(o.lead); if (my !== tok) return; await h.wait(300); if (my !== tok) return }
     for (; i < N;) {
       btn(); if (o.mode === 'step' && how[i].ask && !asked.has(i)) { play = true; btn(); await ask(i, my); if (my !== tok) return }
       if (!await beat(i, my, h)) return; i++; if (one) break
     }
-    play = false; if (i >= N) done = true; btn()
+    play = false; if (i >= N) { done = true; if (o.end) o.end() } btn()
   };
   const api = { how, run, close() { tok++; hush(); if (nb) nb.off(); if (game) game.classList.remove('sv') }, get notes() { return nb ? nb.list : [] }, get done() { return done }, get i() { return i }, get n() { return N }, get asking() { return A.firstChild ? how[i].ask : null } };
-  $('#ws').onclick = () => { snd('tap'); if (done) { asked.clear(); return run(0) } if (play) { tok++; hush(); tell = null; A.replaceChildren(); play = false; return btn() } run(Math.min(i, N - 1)) };
+  $('#ws').onclick = () => { snd('tap'); if (o.hold) o.hold(); if (done) { asked.clear(); return run(0) } if (play) { tok++; hush(); tell = null; A.replaceChildren(); play = false; return btn() } run(Math.min(i, N - 1)) };
   $('#wp').onclick = () => { snd('tap'); run(Math.max(0, i - 1), 1) };
   $('#wf').onclick = async () => {
     snd('tap'); if (tell) return tell(); if (o.mode === 'step') asked.add(i);
@@ -239,6 +241,6 @@ function advise(o) {
   $('.wtop0', box).onclick = e => e.currentTarget.classList.toggle('all');
   const x = $('#wx'); if (x) x.onclick = () => { snd('tap'); api.close(); o.back() };
   /* 놀이판을 넓히고, 판이 새 크기에 맞춰진 다음에 시작한다 */
-  if (game) { game.classList.add('sv'); game.dataset.m = location.hash.replace(/^#mission-(\d-\d+).*/, '$1') }
+  if (game) { game.classList.add('sv'); game.dataset.m = o.id || location.hash.replace(/^#mission-(\d-\d+).*/, '$1') }
   requestAnimationFrame(() => requestAnimationFrame(() => { if (!tok) run(0) })); return api
 }
