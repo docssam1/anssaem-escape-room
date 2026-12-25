@@ -113,5 +113,5 @@ dom.forEach((g,i)=>{tween(260,k=>{g.rotation.z=-1.18*k*k},{e:x=>x,delay:950+i*62
 pal.position.set(0,0,-7.2);await wait(520);tween(900,k=>{pal.visible=true;pal.position.set(-1.15*NX*k,Math.abs(Math.sin(k*Math.PI*2))*1.0,-9+k*2.4);pal.rotation.y=(1-k)*3},{e:x=>x}).then(()=>{dance=1});await go;await wait(650);if(stop)return;
 /* 네모난 창에서는 카메라가 문 앞까지 물러나므로 지나온 벽과 문을 치운다 */s.children.forEach(o=>{if((o.isMesh||o===leaf)&&Math.abs(o.position.z)<.1)o.visible=false});const z0=cam.position.z,[x1,y1,z1]=last(),y0=cam.position.y;sfx('whoosh');toys.concat(dom.map(m=>({m}))).forEach((t,i)=>{const p=t.m.position.clone(),d=p.x<0?-1:1;tween(430,k=>{t.m.position.set(p.x+d*k*9,p.y+k*3,p.z+k*2);t.m.rotation.z+=.1*d},{e:x=>x*x})});dance=0;kmode='gone';const pp=pal.position.clone(),kp=kb.position.clone();tween(430,k=>{kb.position.set(kp.x+k*3,kp.y+k*8,kp.z)},{e:x=>x*x});tween(430,k=>{pal.position.set(pp.x,pp.y+k*8,pp.z)},{e:x=>x*x});await tween(620,k=>{cam.position.set(x1*k,y0+(y1-y0)*k,z0+(z1-z0)*k);cam.lookAt(x1*k,y0+(y1-y0)*k,-20);floor.position.y=-Math.min(1,k*1.6)*9})};
 let end;const done=new Promise(r=>end=r);run().then(()=>end());return{done,skip(){stop=true;end()},dispose:S.dispose}}
-export{stage,mat,wood,woodFace,bounce,ease,calm};
+export{stage,mat,wood,woodFace,woodGrain,bounce,ease,calm};
 window.World={cubes,house,intro};window.dispatchEvent(new Event('world'));

@@ -6,7 +6,7 @@ const NOTE = (() => {
   const nameOf = id => { const [r, m] = id.split('-'); return ROOMS[r - 1].m[m - 1].n };
   const keyM = (id, m) => [id, m.mode, m.mode === 'book' ? (m.own ? 'own' : m.tw) : m.mode === 'hint' ? 0 : m.seed, m.mode === 'play' ? m.floor : 0, m.i].join('|');
   const keyT = (id, t) => [id, 't', ...t].join('|');
-  const toast = t => { $$('.toast').forEach(e => e.remove()); const e = document.createElement('div'); e.className = 'toast'; e.setAttribute('role', 'status'); e.innerHTML = `<i aria-hidden="true"></i>${t}`; document.body.append(e); setTimeout(() => e.classList.add('bye'), 2600); setTimeout(() => e.remove(), 3000) };
+  const toast = (t, k) => { $$('.toast').forEach(e => e.remove()); const e = document.createElement('div'); e.className = 'toast' + (k ? ' ' + k : ''); e.setAttribute('role', 'status'); e.innerHTML = `${k ? padlock('', 1) : '<i aria-hidden="true"></i>'}${t}`; document.body.append(e); setTimeout(() => e.classList.add('bye'), 2600); setTimeout(() => e.remove(), 3000) };
   const badge = () => { const n = open().length; $$('.nb').forEach(b => { b.hidden = !n; b.textContent = n }) };
   /* 오답노트에 넣기. 같은 문제는 맨 앞으로 옮긴다. 80개가 넘으면 푼 것부터, 그다음 오래된 것부터 뺀다 */
   const add = e => {

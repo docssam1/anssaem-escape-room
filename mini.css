@@ -1,0 +1,96 @@
+/* design/mini-src/build.py가 만든 파일. 고칠 때는 mini-src/의 원본을 고친다 */
+/* 미니게임 놀이판과 미니게임존 */
+.mnl{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+.mnh{position:absolute;left:0;top:0;font:700 clamp(16px,min(4.6vh,4.3vw),32px)/1.1 var(--hand);color:var(--ink);white-space:nowrap;text-shadow:0 0 3px var(--white),0 0 3px var(--white),0 0 5px var(--white),0 0 8px var(--white);animation:mnin 260ms backwards}.mnh.big{font-size:clamp(18px,min(5.8vh,5vw),42px);background:linear-gradient(transparent 12%,var(--yellow) 12% 92%,transparent 92%);padding:0 .25em;text-shadow:none}
+@keyframes mnin{from{opacity:0}}
+.tbd .board .gl{width:100%;height:100%;display:block}
+@media(prefers-reduced-motion:reduce){.mnh{animation:none}}
+
+/* 놀이판 아래 단추: 남는 자리 없이 줄을 채운다. 다섯이면 「다 했어요」와 「그만하기」가 둘째 줄 */
+.mbx{display:flex;flex-wrap:wrap;gap:7px}.mbx>.btn{flex:1 1 auto;padding-inline:8px;white-space:nowrap}.mbx>#bdok{flex:1 1 100%}.mbx:has(#undo):has(#bdc)>#bdc{order:2;flex:2 1 50%}.mbx:has(#undo):has(#bdc)>#bdx{order:3}
+/* 바탕그림 메모: 모눈이 인쇄된 두꺼운 종이 카드 */
+.mnp{position:absolute;left:8px;top:8px;margin:0;z-index:3;padding:6px 22px 8px 10px;background:var(--n-paper);border-radius:10px;box-shadow:0 1px 0 var(--n-edge),0 3px 0 var(--n-edge),0 8px 14px var(--n-sh);display:grid;justify-items:center;--s:clamp(30px,min(9.600vh,calc(38cqw/var(--n))),52px)}.mnp>b{font-size:14px;line-height:1.3}
+.mnp>div{display:grid;grid-template-columns:repeat(var(--n),var(--s));grid-auto-rows:var(--s);border:2px solid var(--ink)}.mnp>div>*{border:1px solid var(--mute2);margin:0;padding:0;border-radius:0;background:none;font:700 calc(var(--s)*.78)/1 var(--hand);color:var(--rust);min-height:0;min-width:0;box-shadow:none;cursor:pointer}.mnp .no{background:var(--mist);cursor:default}.mnp .eg{background:var(--t-re);border-style:dashed}
+.mnp small{font-weight:700;font-size:13px;line-height:1.4}.mnp em{position:absolute;right:5px;top:calc(50% - 20px);font:700 13px/1 var(--body)}.mnp .mx{border:0;background:var(--mist);border-radius:8px;font:700 13px/1 var(--body);min-height:32px;padding:0 12px;margin-top:2px;cursor:pointer}
+.tbd .board{container-type:size}
+/* ---------- 미니게임존: 나무 선반에 놓인 놀이 기계. 잠긴 것은 철 셔터가 내려와 있다 ---------- */
+:root{--mz-cube:#f2a03d;--mz-cube2:#a85f12;--mz-shape:#ff86bd;--mz-shape2:#b83a76;--mz-num:#38aeea;--mz-num2:#0b639c;--mz-way:#58c06a;--mz-way2:#207a35;--mz-wall:#fbe7b4;--mz-wall2:#efcf83;--mz-line:rgb(150 96 20/.13);--mz-wood:#dda45f;--mz-wood2:#b87a38;--mz-woodd:#7f4d1c;--mz-steel:#c3ccd4;--mz-steel2:#8d99a4;--mz-steel3:#eef2f5;--mz-sh:rgb(60 32 4/.4);--mz-star:#ffcf1a;--mz-star2:#b97800;--mz-off:rgb(0 0 0/.16)}
+.mz{--c:var(--mz-cube);--c2:var(--mz-cube2);height:calc(100dvh - var(--bar));display:grid;grid-template-columns:clamp(150px,18vw,236px) minmax(0,1fr);background:repeating-linear-gradient(90deg,transparent 0 58px,var(--mz-line) 58px 60px),linear-gradient(var(--mz-wall),var(--mz-wall2));overflow:clip;user-select:none;-webkit-user-select:none;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+.mz[data-z=shape]{--c:var(--mz-shape);--c2:var(--mz-shape2)}.mz[data-z=num]{--c:var(--mz-num);--c2:var(--mz-num2)}.mz[data-z=way]{--c:var(--mz-way);--c2:var(--mz-way2)}
+#mztabs{display:grid;grid-template-rows:repeat(4,minmax(0,1fr));gap:clamp(6px,1.4vh,14px);padding:clamp(8px,1.8vh,20px) 0 clamp(12px,2.4vh,24px) clamp(8px,1vw,18px)}
+.mzt{position:relative;text-align:left;border:0;cursor:pointer;padding:4px 34% 8px clamp(12px,1.3vw,22px);border-radius:clamp(14px,1.500vw,22px);color:var(--ink);display:grid;align-content:center;background:linear-gradient(170deg,color-mix(in srgb,var(--k),white 34%),var(--k) 40%);box-shadow:inset 0 3px 1px var(--gloss),0 6px 0 var(--k2),0 11px 14px var(--mz-sh);transition:transform 200ms var(--ease),box-shadow 200ms var(--ease);transform:scale(.94)}
+.mzt[data-z=cube]{--k:var(--mz-cube);--k2:var(--mz-cube2)}.mzt[data-z=shape]{--k:var(--mz-shape);--k2:var(--mz-shape2)}.mzt[data-z=num]{--k:var(--mz-num);--k2:var(--mz-num2)}.mzt[data-z=way]{--k:var(--mz-way);--k2:var(--mz-way2)}
+.mzt b{font:400 clamp(18px,1.900vw,27px)/1.1 var(--display);white-space:nowrap}.mzt small{font-weight:700;font-size:clamp(13px,1vw,16px);line-height:1.3;white-space:nowrap}.mzt .bot{position:absolute;right:0;bottom:0;height:88%;width:auto;pointer-events:none;transform-origin:50% 96%}
+.mzt[aria-selected=true]{transform:none;box-shadow:inset 0 3px 1px var(--gloss),inset 0 0 0 4px var(--ink),0 6px 0 var(--k2),0 11px 14px var(--mz-sh)}.mzt[aria-selected=true] .bot{animation:mhop 2.1s infinite}.mzt:active{transform:translateY(4px)}
+#mzg{list-style:none;margin:0;padding:clamp(6px,1.600vh,20px) clamp(12px,1.800vw,34px) clamp(8px,1.600vh,18px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:0 clamp(10px,1.300vw,24px);min-height:0}
+#mzg li{position:relative;display:grid;align-items:end;justify-items:center;padding-bottom:clamp(13px,2.600vh,26px);min-height:0}
+/* 두꺼운 나무 선반 */
+#mzg li::before{content:"";position:absolute;left:calc(clamp(10px,1.300vw,24px)*-.5 - 1px);right:calc(clamp(10px,1.300vw,24px)*-.5 - 1px);bottom:0;height:clamp(13px,2.600vh,26px);background:repeating-linear-gradient(1.200deg,transparent 0 5px,rgb(110 60 12/.14) 5px 6px),linear-gradient(var(--mz-wood) 0 42%,var(--mz-wood2) 46% 88%,var(--mz-woodd));box-shadow:0 7px 9px -2px var(--mz-sh)}
+.mzc{position:relative;border:0;padding:0;cursor:pointer;width:min(100%,calc((50dvh - var(--bar)/2 - 62px)*1.600));display:block;background:linear-gradient(168deg,color-mix(in srgb,var(--c),white 38%),var(--c) 36% 80%,color-mix(in srgb,var(--c),black 8%));border-radius:clamp(12px,1.300vw,20px) clamp(12px,1.300vw,20px) 6px 6px;padding:clamp(5px,.5vw,9px) clamp(5px,.5vw,9px) 0;box-shadow:inset 0 2px 1px var(--gloss),inset 0 -4px 0 var(--c2),0 5px 9px var(--mz-sh);transition:transform 170ms var(--ease);transform-origin:50% 100%}
+.mzc:hover{transform:translateY(-4px)}.mzc:active{transform:scale(.97)}
+.mzf{position:relative;display:block;aspect-ratio:1.600;border-radius:clamp(8px,.9vw,14px);overflow:hidden;background:var(--m-glass);box-shadow:0 0 0 2px var(--mz-off)}.mim{position:absolute;left:50%;top:-1.5%;height:103%;aspect-ratio:1.6;translate:-50% 0;background:url(mini.webp) calc(var(--x)*100%/3) calc(var(--y)*100%/7)/400% 800%}.mzf::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 3px 7px rgb(0 0 0/.38);background:linear-gradient(152deg,rgb(255 255 255/.22) 0 15%,transparent 15.500%);pointer-events:none}
+.mzn{display:block;font-weight:800;font-size:clamp(14px,1.150vw,19px);line-height:1.2;padding:clamp(3px,.6vh,7px) 0 clamp(7px,1vh,11px);white-space:nowrap;letter-spacing:-.02em;text-align:center;color:var(--ink)}
+.mzs{display:inline-flex;gap:1px}.mzs svg{width:20px;height:20px;overflow:visible}.mzs path{fill:var(--mz-steel);stroke:var(--mz-steel2);stroke-width:1.500;stroke-linejoin:round}.mzs .on path{fill:var(--mz-star);stroke:var(--mz-star2)}.mzc .mzs{position:absolute;left:50%;translate:-50% 0;top:-9px;filter:drop-shadow(0 2px 2px var(--mz-sh));white-space:nowrap}.mzc .mzs svg{width:clamp(18px,1.700vw,28px);height:auto}
+/* 잠긴 놀이: 그림은 그대로 보이고 자물쇠만 걸린다 */
+.mzd{position:absolute;inset:0;z-index:1;pointer-events:none}.mzd .pad{position:absolute;right:5%;bottom:7%;width:25%;height:auto;overflow:visible;filter:drop-shadow(0 4px 4px rgb(0 0 0/.5));transition:transform 420ms cubic-bezier(.5,0,.9,.6),opacity 420ms}.mzd .pad rect{fill:var(--yellow)}
+.mzd.un .pad{animation:mzpop 420ms var(--ease)}.mzd.up .pad{transform:translateY(190%) rotate(40deg);opacity:0}@keyframes mzpop{35%{transform:scale(1.350) rotate(-10deg)}70%{transform:scale(.95) rotate(5deg)}}
+.mzc.no .pad{animation:mzno 380ms}@keyframes mzno{20%,60%{transform:translateX(-9%) rotate(-9deg)}40%,80%{transform:translateX(9%) rotate(9deg)}}.mzl{grid-column:1/-1;margin:0!important}
+.mzc.new{animation:mznew 700ms var(--ease)}@keyframes mznew{30%{transform:scale(1.100) rotate(-2deg)}60%{transform:scale(.98) rotate(1deg)}}
+#mzg.in .mzc{animation:mzin 420ms calc(var(--i)*45ms) backwards cubic-bezier(.3,1.500,.5,1)}@keyframes mzin{from{transform:translateY(-34px) scale(.94);opacity:0}}
+/* 놀이를 고른 창 */
+.pop:has(.mzm){width:min(660px,100%)}.mzm{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:14px 20px;align-items:center}.mzm h2{margin-bottom:6px}.mzm p{font-weight:600;margin-bottom:8px}.mzm .hw{grid-column:1/-1}.mzm .mzs svg{width:28px;height:28px}
+/* 놀이하는 동안. 뒤에는 옅은 햇살 무늬 */
+.mzp::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 48%,rgb(255 255 255/.5),transparent 62%),repeating-conic-gradient(from 4deg at 50% 48%,rgb(255 255 255/.17) 0 7.5deg,transparent 0 15deg);pointer-events:none}.mzp>div{position:relative}
+.mzp{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:6px max(6px,env(safe-area-inset-right)) 6px max(6px,env(safe-area-inset-left));background:var(--mz-cube)}.mzp[data-z=shape]{background:var(--mz-shape)}.mzp[data-z=num]{background:var(--mz-num)}.mzp[data-z=way]{background:var(--mz-way)}.mzp>div{width:100%;height:100%;display:grid;place-items:center;min-height:0}
+.mzw{font:400 24px/1.3 var(--display)}
+.mzr{background:var(--t-panel);border-radius:26px;padding:clamp(14px,3.600vh,34px) clamp(20px,4vw,48px);width:min(620px,100%);max-height:100%;overflow:auto;box-shadow:0 18px 44px var(--t-dim);display:grid;grid-template-columns:clamp(96px,26vh,190px) minmax(0,1fr);column-gap:clamp(14px,3vw,34px);align-content:center;animation:mzin 420ms var(--ease)}.mzr>.bot,.mzr>.an{grid-row:1/9;align-self:center;width:100%;animation:mhop 1.800s infinite}.mzr:not(:has(.bot,.an)){grid-template-columns:1fr}
+.mzr h2{font-size:clamp(25px,3.200vw,38px);margin:4px 0}.mzr p{font-weight:600}.mzr .acts{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px}.mzs.xl svg{width:clamp(38px,5.500vw,62px);height:auto;animation:mzst 460ms calc(var(--i)*190ms + 260ms) backwards cubic-bezier(.3,1.700,.5,1)}@keyframes mzst{from{transform:scale(0) rotate(-70deg)}}
+.mzk{font:400 clamp(20px,2.400vw,28px)/1.1 var(--display)!important}.mzk b{font-weight:400;font-size:2.300em;color:var(--deep);margin-right:.08em;font-variant-numeric:tabular-nums}
+@media(max-height:480px) and (orientation:landscape){.mzt{padding:2px 32% 7px 11px}.mzt b{font-size:17px}.mzt .bot{height:80%}.pop:has(.mzm){padding:14px 18px}.mzm{grid-template-columns:150px minmax(0,1fr);gap:8px 16px}.mzm .hb1{padding:12px 10px 16px}.pop:has(.mzm) .shut{margin-top:8px}}
+@media(min-height:600px) and (orientation:landscape){.mzc .mzf{aspect-ratio:1.36}}
+@media(max-width:740px) and (orientation:landscape){.mzt .bot{height:66%}.mzt{padding-right:22%}.mzn{font-size:13px;letter-spacing:-.04em}}
+@media(orientation:portrait) and (max-width:900px){.mz{height:auto;min-height:calc(100dvh - var(--bar));grid-template-columns:1fr;grid-template-rows:auto 1fr;overflow:visible}#mztabs{grid-template-rows:none;grid-template-columns:repeat(2,minmax(0,1fr));padding:12px 12px 6px;gap:12px 10px}.mzt{min-height:62px}#mzg{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;gap:16px 10px;padding:12px 12px 30px}#mzg li::before{left:-6px;right:-6px}.mzc{width:100%}.mzr{grid-template-columns:1fr;justify-items:center;text-align:center}.mzr>.bot{grid-row:auto;width:120px}.mzr .acts{justify-content:center}.mzm{grid-template-columns:1fr}.mzp .tbd{height:100%}}
+@media(prefers-reduced-motion:reduce){.mzt .bot,.mzc,.mzr,.mzr>.bot,.mzs svg,.mzd *{animation:none!important;transition:none!important}}
+
+/* 「누가 무엇을 골랐을까」의 단서 */
+.q small .clues{display:block;color:var(--ink);font-size:15.5px;font-weight:650;line-height:1.38}
+.q small .side{display:block;margin-top:2px}
+@media(max-height:480px) and (orientation:landscape){.q small .clues{font-size:14px;line-height:1.3}.q small .side{font-size:12px}}
+/* 세로 화면: 새 놀이는 남는 자리만큼 놀이판이 커진다. 글이 길어져도 판이 흔들리지 않게 글 자리를 넉넉히 잡는다 */
+@media(orientation:portrait) and (max-width:900px){.tbd .game[data-m^="q-"]{display:flex;flex-direction:column;height:100%}.tbd .game[data-m^="q-"] .boardw{flex:1 1 0;min-height:380px;display:flex}.tbd .game[data-m^="q-"] .board{flex:1;height:auto;max-height:none;aspect-ratio:auto}.tbd .game[data-m^="q-"] .panel{flex:none;min-height:334px;display:flex;flex-direction:column}.tbd .game[data-m^="q-"] .tools{justify-content:center;gap:6px}.tbd .game[data-m^="q-"] .tools button{padding-inline:11px;font-size:14px}}
+/* 쌓기나무 놀이 넷(m-cube2.js) */
+.board.q2 .tools{justify-content:center;gap:6px}
+.board.q2 .tools button{min-height:44px;min-width:44px}
+@media(orientation:portrait){.board.q2 .tools button{padding:0 9px}}
+.board.q2 .tools button.go{background:var(--yellow);padding:0 26px;font-size:18px}
+/* 색 토막: 두께가 있는 칠한 나무 */
+.board.qmem .tools button.sw{background:linear-gradient(160deg,color-mix(in srgb,var(--c),#fff 34%),var(--c) 55%);color:#111;border-radius:9px;box-shadow:0 4px 0 color-mix(in srgb,var(--c),#000 38%),0 6px 8px #0003;margin-bottom:4px;min-width:48px;font-weight:800;text-shadow:0 0 5px #fffc,0 0 3px #fffc}
+.board.qmem .tools button.sw[aria-pressed=true]{transform:translateY(-4px);outline:3px solid var(--ink);outline-offset:1px;box-shadow:0 8px 0 color-mix(in srgb,var(--c),#000 38%),0 10px 12px #0004;color:#111}
+.board.qmax .aims svg{width:clamp(44px,min(16vh,14vw),78px);height:auto;max-height:17vh}
+.board.qmax:has(.mnp) .aims{left:auto;right:4px;top:4px;display:flex;gap:4px}
+.board.qmax:has(.mnp) .aims figure{padding:3px 5px 1px;align-content:space-between}
+.board.qmax:has(.mnp) .aims svg{width:auto;height:clamp(34px,9vh,56px)}
+.board.qfind .aims{pointer-events:none;gap:6px}
+.board.qfind.row .aims{display:flex;justify-content:center;align-items:stretch;right:6px;gap:8px}
+.board.qfind .aims figure{align-content:space-between}
+.board.qfind .aims svg{width:auto;height:clamp(40px,13vh,76px)}
+.board.qfind .aims ul{list-style:none;margin:0;padding:0;font-size:14px;line-height:1.3;white-space:nowrap}
+.board.qfind .aims li b{font-size:15px}
+@media(max-height:480px) and (orientation:landscape){.board.q2 .tools button{min-height:42px}.board.qfind .aims figcaption{font-size:12px}.board.qfind .aims ul{font-size:12px;line-height:1.25}.board.qfind .aims li b{font-size:13px}}
+.board.qmax.row .aims{display:flex;justify-content:center;align-items:stretch;left:6px;right:6px;top:4px;gap:8px;pointer-events:none}
+.board.qmax.row .aims figure{align-content:space-between}
+.board.qmax.row .aims svg{width:auto;height:clamp(40px,9vh,70px)}
+.board.qmax.row:has(.mnp) .aims{display:grid;left:auto;right:4px;gap:5px}
+.board.qmax.row:has(.mnp) .aims svg{height:36px}
+.board.qmax.row .mnp{--s:clamp(26px,min(8.6vw,7.6vh),38px);left:4px;top:4px;padding-right:20px}
+/* 만드는 중 */
+/* 만드는 중 */
+/* 길과 모양 놀이판 */
+.tbd .board.pt-light{background:radial-gradient(120% 100% at 50% 40%,#3a4258,#171a25)}
+.tbd .board.pt-light .mnh:not(.big){color:#15191d!important;background:#fffdf4;padding:1px 8px;border-radius:9px;text-shadow:none}
+.tbd .board.pt-mirror .tools{right:auto;top:auto;flex-direction:column;left:6px;bottom:6px}
+.tbd .board.pt-mirror.four .tools{left:0;right:0;justify-content:center;flex-direction:row;bottom:6px}
+.tbd .board.pt-mirror .tools button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;min-width:48px;padding:2px 6px;font-size:13px}
+.tbd .board.pt-mirror .tools i{width:18px;height:18px;border-radius:5px;box-shadow:inset 0 2px 2px var(--gloss),inset 0 -2px 2px var(--press)}
+.tbd .board.pt-part .mnh:not(.big),.tbd .board.pt-mirror .mnh:not(.big),.tbd .board.pt-pipe .mnh:not(.big){background:rgb(255 253 247/.92);padding:1px 8px;border-radius:9px;text-shadow:none}
+.tbd .board .mnh.tiny{font-size:16px!important;width:24px;height:24px;padding:0!important;border-radius:50%!important;display:flex;align-items:center;justify-content:center;background:#fffdf4!important;text-shadow:none}
