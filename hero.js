@@ -25,7 +25,7 @@ const L=(s,c)=>`<span class="hero-ln ${c||''}">${[...s].map(x=>`<img src="hero/g
 main.innerHTML=`<section class="scene home live"><div class="back"><img class="bg" src="hero/stage.webp" alt="" width="2000" height="1000"><div class="leaf"><img src="hero/leaf.webp" alt="" width="440" height="849"></div></div><canvas class="hero-cv" aria-hidden="true"></canvas>
 <div class="words"><h1 aria-label="신나는 수학 방탈출"><span aria-hidden="true">${L('신나는')}${L('수학')}${L('방탈출','out')}</span></h1><p>${['세 개의','방,','서른 개의','자물쇠를','열고','탈출해요.'].map(w=>`<span>${w}</span>`).join(' ')}</p></div>
 <div class="acts"><a class="btn talk start" href="#menu"><span>접속하기</span></a></div>
-<div class="hero-who"></div><div class="hero-say" hidden></div><button type="button" class="btn line sm tourb">설명 듣기</button></section>`;
+<div class="hero-who"></div><div class="hero-say" hidden></div><div class="tourw"><a class="btn line sm" href="ad.html">소개 보기</a><button type="button" class="btn line sm tourb">설명 듣기</button></div></section>`;
 const box=$('.home'),cv=$('.hero-cv'),x=cv.getContext('2d'),back=$('.back'),leaf=$('.leaf'),hb=$('.hero-say'),who=$('.hero-who'),tb=$('.tourb');
 let on=true,raf=0,W=0,H=0,PW=0,PX=0,PY=0,dpr=1,t0=performance.now(),last=t0,open=0,run=0,talkK=null,ptr=null,ptrT=-9e9,A={},order=[],lim={};
 const alive=()=>on&&box.isConnected;
@@ -35,7 +35,7 @@ const un=(sx,wz)=>{const k=pj(0,0,wz)[2];return(sx-PX-PW/2)/k+1.2};
 const size=()=>{const r=box.getBoundingClientRect(),b=back.getBoundingClientRect();W=r.width;H=r.height;PW=b.width;PX=b.left-r.left;PY=b.top-r.top;dpr=Math.min(2,devicePixelRatio||1);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
 const rel=s=>{const L=$$(s,box).map(e=>[e.offsetLeft,e.offsetTop,e.offsetWidth,e.offsetHeight,e.offsetParent]).map(([l,t,w,h,p])=>{while(p&&p!==box){l+=p.offsetLeft;t+=p.offsetTop;p=p.offsetParent}return[l,t,l+w,t+h]});return{r:Math.max(...L.map(q=>q[2])),t:Math.min(...L.map(q=>q[1]))}},a=rel('.acts .btn'),up=W<H&&W<=760;
 /* 글과 단추를 피해 놀 수 있는 자리 */
-lim={up,left:up?0:Math.max(rel('.hero-ln img').r,a.r,rel('.words p span').r)+14,right:W,bottom:up?a.t-8:H-Math.max(8,H*.045),tt:tb.offsetTop-6,tw:tb.offsetWidth+22};
+lim={up,left:up?0:Math.max(rel('.hero-ln img').r,a.r,rel('.words p span').r)+14,right:W,bottom:up?a.t-8:H-Math.max(8,H*.045),tt:tb.parentNode.offsetTop-6,tw:tb.parentNode.offsetWidth+22};
 const m=pj(DOOR.x-DOOR.w,DOOR.h,DOOR.z),n=pj(DOOR.x+DOOR.w,0,DOOR.z);Object.assign(leaf.style,{left:(m[0]-PX)/PW*100+'%',top:(m[1]-PY)/PW*200+'%',width:(n[0]-m[0])/PW*100+'%',height:(n[1]-m[1])/PW*200+'%'});back.style.perspective=PW*.933+'px';
 /* 가장 앞줄: 발이 화면 아래에 걸리지 않는 z */
 let z=1.6;while(z>-2.4&&pj(0,0,z)[1]>lim.bottom)z-=.1;lim.z=z;
